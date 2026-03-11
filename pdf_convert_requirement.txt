@@ -1,0 +1,82 @@
+🚀 Quick Prompt (Copy This)
+
+Create a Python program that processes invoice PDFs to consolidate product lines by design number while preserving all styling, logos, and layout. Use sample invoice in the folder: INV_BIH_004417.pdf
+
+CORE FUNCTION:
+
+Input: Invoice PDF with product table
+
+Output: New PDF with grouped products, everything else identical
+
+Usage: python pdf_invoice_grouper_advanced.py input.pdf output.pdf
+
+DESIGN NUMBER EXTRACTION:
+
+Format: Product Name [PREFIXDESIGN] - Variant
+
+Extract from position 6 onwards in brackets
+
+Example: [REF00112345] → Design: 12345
+
+GROUPING LOGIC:
+
+Group products with same design number
+
+Sum quantities and totals
+
+Calculate average price
+
+Format: "Product [Design: XXXXX] (Consolidated N variants)"
+
+CRITICAL REQUIREMENTS:
+
+Extract and preserve logo from original PDF (using PyPDF2 XObject)
+
+Recreate with EXACT styling (colors: #2C3E50, #3498DB, #F8F9FA)
+
+Use reportlab for PDF generation with exact table styling
+
+Enable text wrapping (use Paragraph objects for descriptions)
+
+File size must be within 10% of original
+
+LIBRARIES:
+
+pdfplumber==0.11.0
+
+reportlab==4.1.0
+
+PyPDF2==3.0.1
+
+Pillow>=9.1
+
+CODE STRUCTURE:
+
+InvoiceData class (holds all extracted data)
+
+extract_design_number(description) → design number from position 6+
+
+parse_invoice(pdf_path) → InvoiceData with logo
+
+group_products(products) → consolidated list
+
+create_invoice_pdf(data, products, output) → generate PDF
+
+TABLE STYLING (exact):
+
+Header: Dark blue (#2C3E50), white text, bold 10pt
+
+Data: Helvetica 9pt, top-aligned
+
+Alternating rows: white and #F8F9FA
+
+Column widths: [3.8", 0.6", 1.0", 1.0"]
+
+SUCCESS CRITERIA:
+
+✓ Output looks identical to original (except product table)
+✓ Logo extracted and positioned correctly
+✓ Calculations accurate (grand total matches)
+✓ Text wrapping works for long descriptions
+
+Create the main script, test invoice generator, and requirements.txt. Include full error handling and console progress output.
